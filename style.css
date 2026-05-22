@@ -1,0 +1,218 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== FUNDO GERAL ===== */
+body {
+  background: #f8caca;
+}
+
+/* ===== INDEX (BOLO) ===== */
+.container {
+  font-size: 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOLO */
+.bolo-container {
+  position: relative;
+  width: 900px;
+  max-width: 95vw;
+}
+
+.bolo {
+  width: 100%;
+}
+
+/* CHAMAS */
+.chama {
+  position: absolute;
+  width: 5.5%;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* POSIÇÕES DAS CHAMAS */
+.chama1 { left: 28.7%; top: 14.4%; }
+.chama2 { left: 39%;   top: 14.4%; }
+.chama3 { left: 48.3%; top: 13.3%; }
+.chama4 { left: 58.8%; top: 13.3%; }
+.chama5 { left: 70.5%; top: 15%; }
+
+/* APAGAR CHAMA */
+.apagando {
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.2);
+}
+
+/* ===== PAGINA 2 (COM BORDA, SEM CORTE) ===== */
+.pagina2 {
+  height: 100dvh;
+  width: 100vw;
+
+  background-image: url("img/foto.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-color: #FFD6D6; /* cor da borda */
+}
+
+/* BOTÃO SURPRESA */
+#botaoSurpresa {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  padding: 12px 20px;
+  font-size: 14px;
+
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ===== PAGINA SURPRESA (FULLSCREEN SEM BORDA) ===== */
+.tela {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* IMAGEM FULLSCREEN */
+.bg-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+}
+
+/* TEXTO FINAL */
+.textoFinal {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+
+  font-size: 150px;
+  color: white;
+  text-shadow: 2px 2px 6px black;
+  z-index: 2;
+}
+
+/* ===== BOTÃO VIDEO ===== */
+#botaoVideo {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  padding: 12px 20px;
+  font-size: 14px;
+
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ===== VIDEO PAGE ===== */
+.videoSurpresa {
+  position: absolute;
+
+  width: 90vw;
+  max-width: 1200px;
+
+  max-height: 90vh;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 15px;
+
+  z-index: 2;
+
+  background: black;
+
+}
+
+/* BOTÃO SURPRESA */
+#botaoSurpresa {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  padding: 12px 20px;
+  font-size: 14px;
+
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+
+  z-index: 3;
+}
+
+/* ===== BLOQUEIO VISUAL DE ROTAÇÃO ===== */
+.rotacaoBloqueada {
+  display: none;
+}
+
+@media screen and (orientation: landscape) {
+
+  .rotacaoBloqueada {
+    position: fixed;
+
+    inset: 0;
+
+    background: #f8caca;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    z-index: 9999;
+  }
+
+}
+
+/* ===== MENSAGEM ROTACAO ===== */
+.mensagemRotacao {
+  position: absolute;
+
+  top: 20px;
+  width: 100%;
+
+  text-align: center;
+
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+
+  text-shadow: 2px 2px 5px black;
+
+  z-index: 3;
+}

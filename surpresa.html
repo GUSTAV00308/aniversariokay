@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>👀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="tela">
+  <img src="img/surpresa.jpg" class="bg-img">
+
+  <h1 class="textoFinal">sebosa</h1>
+</div>
+
+<audio id="musica2" loop>
+  <source src="audio/musica2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById("musica2");
+
+  async function tocarMusica() {
+    try {
+      await musica.play();
+    } catch (e) {
+
+      document.body.addEventListener("touchstart", async () => {
+        await musica.play();
+      }, { once: true });
+
+    }
+  }
+
+  window.addEventListener("load", tocarMusica);
+</script>
+
+</body>
+</html>

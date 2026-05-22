@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>🎥</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="tela">
+
+  <!-- MENSAGEM -->
+  <div class="mensagemRotacao">
+    🔄 Vira o celular na horizontal pra ficar melhor
+  </div>
+
+  <!-- VIDEO -->
+  <video id="video" class="videoSurpresa" autoplay controls>
+    <source src="video/video.mp4" type="video/mp4">
+  </video>
+
+  <!-- BOTÃO SURPRESA -->
+  <button id="botaoSurpresa" style="display:none;">
+    Não clica aqui 
+  </button>
+
+</div>
+
+<script>
+  const video = document.getElementById("video");
+  const botao = document.getElementById("botaoSurpresa");
+  const mensagem = document.querySelector(".mensagemRotacao");
+
+  // mostra botão quando vídeo acabar
+  video.addEventListener("ended", () => {
+    botao.style.display = "block";
+  });
+
+  // esconde mensagem depois de 5 segundos
+  setTimeout(() => {
+    mensagem.style.display = "none";
+  }, 5000);
+
+  // botão surpresa
+  botao.onclick = function() {
+    window.location.href = "surpresa.html";
+  };
+</script>
+
+</body>
+</html>

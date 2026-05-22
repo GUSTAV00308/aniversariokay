@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pagina2">
+
+<button id="botaoVideo">Ver video</button>
+
+<audio id="musica" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById("musica");
+
+  async function tocarMusica() {
+    try {
+      await musica.play();
+    } catch (e) {
+
+      // fallback celular/iPhone
+      document.body.addEventListener("touchstart", async () => {
+        await musica.play();
+      }, { once: true });
+
+    }
+  }
+
+  window.addEventListener("load", tocarMusica);
+
+  // botão vídeo
+  document.getElementById("botaoVideo").onclick = function() {
+    window.location.href = "video.html";
+  };
+</script>
+
+</body>
+</html>
